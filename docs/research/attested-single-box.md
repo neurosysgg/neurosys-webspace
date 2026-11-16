@@ -1,5 +1,9 @@
 # Research — the attested single box
 
+> **2026-11-16: the box is a Hetzner AX42, not Strato**, and its bare metal a small host running the
+> public services as a VM guest — `~/Projects/box`'s `docs/hetzner.md` and `docs/architecture.md`,
+> and its README's b2–b5 for Phase 3. Strato below reads as "the rented box".
+>
 > **Status: design, not decision.** This is a defensive threat model and an architecture for
 > hardening our own site, neurosys.gg — moving it off Strato shared hosting onto a Strato
 > *bare-metal* dedicated box (Arch) that we own from the firmware up. Everything here is about
