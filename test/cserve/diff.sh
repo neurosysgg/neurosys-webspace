@@ -302,6 +302,17 @@ own "a wrong password: its 401 held back about a second" "$r"
 t0=$(date +%s%N)
 curl -s -o /dev/null -u "demo:$PASSWORD" "$url"
 check_ms=$(( ($(date +%s%N) - t0) / 1000000 ))
+# what a player does at every seek, and what a stranger can do for nothing: neither pays for PBKDF2
+t0=$(date +%s%N)
+code=$(curl -s -o /dev/null -w '%{http_code}' -u "demo:$PASSWORD" -H 'Range: bytes=0-9' "$url/v2")
+ms=$(( ($(date +%s%N) - t0) / 1000000 ))
+[[ "$code" == 206 && $((ms * 2)) -lt "$check_ms" ]] && r=ok || r="$code after $ms ms, a check $check_ms"
+own "the right password again: remembered, not checked anew" "$r"
+t0=$(date +%s%N)
+code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+ms=$(( ($(date +%s%N) - t0) / 1000000 ))
+[[ "$code" == 401 && $((ms * 2)) -lt "$check_ms" ]] && r=ok || r="$code after $ms ms, a check $check_ms"
+own "no credentials: challenged without a check" "$r"
 curl -s -o /dev/null -u "demo:wrong" "$url" &
 first=$!
 sleep "$(( (2 * check_ms + 100) / 1000 )).$(printf '%03d' $(( (2 * check_ms + 100) % 1000 )))"

@@ -2,6 +2,7 @@
  * in front of each (DemoGate), its page (DemoView, with each track's
  * waveform sidecar) and its audio (DemoAudioController). A slug nobody
  * has and a wrong password are the same 401 and cost the same time. */
+#define _DEFAULT_SOURCE /* getentropy(), strcasecmp() */
 #include "views.h"
 
 #include "file.h"
@@ -11,11 +12,15 @@
 #include "reading.h"
 
 #include <mbedtls/base64.h>
+#include <mbedtls/constant_time.h>
+#include <psa/crypto.h>
 
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include <unistd.h>
 
 #define DEMOS_MAX 64
 #define TRACKS_MAX 16
@@ -36,6 +41,19 @@ static CSERVE_JSON *g_json;
 static DEMO g_demos[DEMOS_MAX];
 static int g_ndemos;
 static char g_dir[512]; /* data/demos */
+
+/* Each demo's password once it has been right: its SHA-256 under a secret
+ * drawn at start-up, in memory alone. A player asks for a track again at
+ * every seek, and PBKDF2 for each would make seeking slow and fill the
+ * host's slow lane. A password that isn't the one remembered pays for
+ * PBKDF2 as ever. */
+static pthread_mutex_t g_known_lock = PTHREAD_MUTEX_INITIALIZER;
+static unsigned char g_secret[32];
+static int g_has_secret; /* none: nothing is remembered */
+static struct {
+  int set;
+  unsigned char hash[32];
+} g_known[DEMOS_MAX];
 
 /* what DemoTrack holds a label and a file name to: a label is
  * [a-z0-9][a-z0-9-]{0,31}, a file [A-Za-z0-9][A-Za-z0-9._-]{0,127} -- so
@@ -144,6 +162,7 @@ int ns_demos_load(const char *data, char *err, size_t err_cap) {
     }
   }
   g_ndemos = g_json->count;
+  g_has_secret = getentropy(g_secret, sizeof g_secret) == 0;
   return 0;
 }
 
@@ -151,11 +170,54 @@ void ns_demos_free(void) {
   cserve_json_free(g_json);
   g_json = NULL;
   g_ndemos = 0;
+  memset(g_known, 0, sizeof g_known);
+}
+
+/* pass under the secret, into hash: 0, or -1. A hash without a key slot,
+ * so it needs no crypto lock (tls.h). */
+static int keyed(const char *pass, unsigned char hash[32]) {
+  unsigned char in[sizeof g_secret + 512];
+  size_t n = strlen(pass), len = 0;
+  if (!g_has_secret || n > sizeof in - sizeof g_secret) {
+    return -1;
+  }
+  memcpy(in, g_secret, sizeof g_secret);
+  memcpy(in + sizeof g_secret, pass, n);
+  psa_status_t st = psa_hash_compute(PSA_ALG_SHA_256, in, sizeof g_secret + n,
+                                     hash, 32, &len);
+  return st == PSA_SUCCESS && len == 32 ? 0 : -1;
+}
+
+/* whether pass is d's (NULL: a slug nobody has, checked against nothing) */
+static int opens(const DEMO *d, const char *pass) {
+  unsigned char hash[32];
+  int i = d ? (int)(d - g_demos) : -1, known = 0;
+  int hashed = d && keyed(pass, hash) == 0;
+  if (hashed) {
+    pthread_mutex_lock(&g_known_lock);
+    known = g_known[i].set && mbedtls_ct_memcmp(g_known[i].hash, hash, 32) == 0;
+    pthread_mutex_unlock(&g_known_lock);
+  }
+  if (known) {
+    return 1;
+  }
+  int ok = cserve_password_matches(
+      d ? d->password : cserve_password_unmatchable(), pass, strlen(pass));
+  if (ok && hashed) {
+    pthread_mutex_lock(&g_known_lock);
+    memcpy(g_known[i].hash, hash, 32);
+    g_known[i].set = 1;
+    pthread_mutex_unlock(&g_known_lock);
+  }
+  return ok;
 }
 
 /* DemoGate::enter(): the demo, when the request's credentials open it;
- * NULL with the 401 answered otherwise. Both comparisons run every time,
- * and a slug nobody has pays for a check against nothing. A wrong try is
+ * NULL with the 401 answered otherwise. A request with no credentials is
+ * challenged at once, the same for every slug: were it checked too,
+ * anyone could keep the slow lane full without trying a password. With
+ * some, both comparisons run every time, and a slug nobody has pays for a
+ * check against nothing. A wrong try is
  * slowed by the host's tarpit (login.h), the slug being the account --
  * PHP has none, so diff.sh diffs the app run with --no-tarpit and checks
  * the tarpit on a host of its own -- and a key
@@ -175,8 +237,7 @@ static const DEMO *enter(const CSERVE_HTTPD_REQ *r, CSERVE_ARENA *a,
   char user[256], pass[512];
   cserve_basic_credentials(auth, user, sizeof user, pass, sizeof pass);
   int user_ok = strcmp(user, NS_DEMO_USER) == 0;
-  int pass_ok = cserve_password_matches(
-      d ? d->password : cserve_password_unmatchable(), pass, strlen(pass));
+  int pass_ok = auth && opens(d, pass);
   if (d && user_ok && pass_ok) {
     cserve_login_pass(r, slug);
     return d;

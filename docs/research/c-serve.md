@@ -208,6 +208,10 @@ Each phase stands alone, and the site keeps serving from PHP until the last one.
       `stage-demo --rotate` re-mints it.
     - mbedtls's PBKDF2 takes about 530 ms per check where PHP's takes 95 ms, so a gate is slower
       natively. It is also the brake on guessing, since nothing throttles the gate.
+    - Two requests skip it. One with no credentials gets its 401 at once, the same for every slug,
+      or anyone could keep the slow lane full. And a password that was right is remembered per demo,
+      as a SHA-256 under a secret drawn at start-up, in memory alone, since a player asks for its
+      track again at every seek.
   - **c-serve grew** what the app needed:
     - `kit/json`, `kit/password` and `kit/file` (a file in ranges);
     - Basic credentials and a qdtext-checked challenge;
