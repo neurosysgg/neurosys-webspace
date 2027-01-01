@@ -31,7 +31,7 @@ neurosys/
 │   ├── Exception/       ← the two conditions only this site can be in
 │   ├── Model/           ← Release, Format, MusicalKey, Genre, ReleaseFormat, Platform, Demo, Waveform
 │   │   ├── Embed/       ← Embed interface + SoundCloudEmbed (+ style/option enums)
-│   │   ├── Link/        ← FileLink interface + HiDriveLink
+│   │   ├── Link/        ← FileLink interface + HostedFile
 │   │   └── Production/  ← what the .flp knows: arrangement, time spent, plugins
 │   ├── Service/         ← ReleaseRepository, ProfileRepository, DemoGate, DownloadLogger…
 │   ├── Support/         ← SitePath and the route table
@@ -72,7 +72,7 @@ neurosys/
 | `/` | home page |
 | `/releases` | release catalogue |
 | `/releases/{slug}` | release landing page |
-| `/releases/{slug}/{format}` | HTTP 303 → HiDrive link (`flac`, `wav`, `mp3`, `aiff`, `stems`, `ogg`) |
+| `/releases/{slug}/{format}` | HTTP 303 → the file under `/files/` (`flac`, `wav`, `mp3`, `aiff`, `stems`, `ogg`) |
 | `/imprint` | Impressum + Imprint — both, led by the visitor's language (`lang` cookie, else `Accept-Language`) |
 | `/privacy` | Datenschutzerklärung + Privacy Policy, from the two `data/privacy.*.html` files |
 | `/language/{language}` | the language switch: sets the `lang` cookie and 303s back — see [language.md](../phpanta/docs/language.md) |
@@ -80,13 +80,13 @@ neurosys/
 | `/demos/{slug}/{label}` | one mix of it, streamed by PHP behind the same password |
 | `/admin` … `/admin/{service}/{version}/{action}` | the framework's admin: an entrance anyone may see, and below it listings and actions for a signed caller, or a browser unlocked by an enrolled passkey — see [security.md](security.md#the-admin) |
 
-Any format declared on a release without a `HiDriveLink` returns a plain-text 503 instead of redirecting.
+Any format declared on a release without a link returns a plain-text 503 instead of redirecting.
 
 ## How it works
 
 - All non-asset requests hit `index.php` via `.htaccess` rewrite.
 - `Router` maps URL segments to a `Controller`; the controller fetches its own data, builds a `View`, and returns a `Response`.
-- Download routes issue a 303 to the HiDrive direct-download link — no file passes through PHP.
+- Download routes issue a 303 to the file under `/files/` — no file passes through PHP.
 - **Except a demo's audio**, which is the one exception and the reason `FileResponse` exists: those
   files live under `data/`, so the password gates the bytes and not just the page. Byte ranges are
   answered, because an `<audio>` element seeks by asking for one. See [demos.md](demos.md).

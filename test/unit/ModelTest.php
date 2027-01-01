@@ -7,7 +7,7 @@ namespace NeuroSYS\Test\Unit;
 use NeuroSYS\Exception\ReleaseVerificationException;
 use NeuroSYS\Model\Format;
 use NeuroSYS\Model\Genre;
-use NeuroSYS\Model\Link\HiDriveLink;
+use NeuroSYS\Model\Link\HostedFile;
 use NeuroSYS\Model\MusicalKey;
 use NeuroSYS\Model\Platform;
 use NeuroSYS\Model\Release;
@@ -23,7 +23,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(MusicalKey::class)]
 #[CoversClass(Genre::class)]
 #[CoversClass(Platform::class)]
-#[CoversClass(HiDriveLink::class)]
+#[CoversClass(HostedFile::class)]
 final class ModelTest extends TestCase
 {
     /**
@@ -51,8 +51,8 @@ final class ModelTest extends TestCase
     public function testFindFormatReturnsTheMatchingFormat(): void
     {
         $release = $this->release(
-            new Format(ReleaseFormat::FLAC, new HiDriveLink('BXRsy9S7d')),
-            new Format(ReleaseFormat::MP3, new HiDriveLink('CPJy7AVIu')),
+            new Format(ReleaseFormat::FLAC, new HostedFile('ill/ill..flac')),
+            new Format(ReleaseFormat::MP3, new HostedFile('ill/ill..mp3')),
         );
 
         self::assertSame(ReleaseFormat::MP3, $release->findFormat(ReleaseFormat::MP3)?->type);
@@ -229,67 +229,58 @@ final class ModelTest extends TestCase
         }
     }
 
-    // ──────────────────────────── HiDriveLink ────────────────────────────
+    // ──────────────────────────── HostedFile ────────────────────────────
 
     /**
-     * @return void
+     * @return iterable<string, array{string, string}>
      */
-    public function testBuildsTheDirectDownloadUrlFromSubjectShareId(): void
+    public static function hostedFileProvider(): iterable
     {
-        self::assertSame(
-            'https://my.hidrive.com/api/sharelink/download?id=BXRsy9S7d',
-            new HiDriveLink('BXRsy9S7d')->url(),
-        );
+        yield 'two dots' => ['ill/ill..flac', '/files/ill/ill..flac'];
+        yield 'a space'  => ['ill/ill. cover.png', '/files/ill/ill.%20cover.png'];
+        // A '#' left as it is would end the path there, and ask for "140 D".
+        yield 'a hash'   => ['ill/140 D#Min ill.zip', '/files/ill/140%20D%23Min%20ill.zip'];
     }
 
     /**
-     * @return iterable
+     * @param string $path
+     * @param string $url
+     * @return void
      */
-    public static function badShareIdProvider(): iterable
+    #[DataProvider('hostedFileProvider')]
+    public function testAHostedFileIsServedUnderFilesWithItsNameEncoded(string $path, string $url): void
     {
-        yield 'too short'      => ['BXRsy9S7'];
-        yield 'too long'       => ['BXRsy9S7dd'];
-        yield 'empty'          => [''];
-        yield 'hyphen'         => ['BXRsy-9S7'];
-        yield 'whole url'      => ['https://my.hidrive.com/x'];
-        yield 'trailing space' => ['BXRsy9S7 '];
-        yield 'newline'        => ["BXRsy9S7d\n"];
-        yield 'query fragment' => ['?id=BXRsy9'];
-        yield 'unicode'        => ['BXRsy9S7é'];
+        self::assertSame($url, new HostedFile($path)->url());
     }
 
     /**
-     * @param string $id
+     * @return iterable<string, array{string}>
+     */
+    public static function badPathProvider(): iterable
+    {
+        yield 'empty'            => [''];
+        yield 'no slug'          => ['ill..flac'];
+        yield 'no name'          => ['ill/'];
+        yield 'absolute'         => ['/ill/ill..flac'];
+        yield 'climbs out'       => ['../ill..flac'];
+        yield 'climbs from slug' => ['ill/../x.flac'];
+        yield 'a dotfile'        => ['ill/.htaccess'];
+        yield 'a directory more' => ['ill/wav/ill..wav'];
+        yield 'a whole url'      => ['https://my.hidrive.com/x'];
+        yield 'a backslash'      => ['ill/a\\b.flac'];
+        yield 'newline'          => ["ill/ill..flac\n"];
+        yield 'unicode'          => ['ill/é.flac'];
+    }
+
+    /**
+     * @param string $path
      * @return void
      */
-    #[DataProvider('badShareIdProvider')]
-    public function testRejectsAMalformedShareId(string $id): void
+    #[DataProvider('badPathProvider')]
+    public function testRejectsAPathThatIsNotASlugAndAName(string $path): void
     {
         $this->expectException(ReleaseVerificationException::class);
-        new HiDriveLink($id);
-    }
-
-    /**
-     * @return void
-     */
-    public function testAcceptsAnyNineAlphanumericId(): void
-    {
-        foreach (['BXRsy9S7d', '123456789', 'abcdefghi', 'ABCDEFGHI'] as $id) {
-            self::assertStringEndsWith("id=$id", new HiDriveLink($id)->url());
-        }
-    }
-
-    /**
-     * The id is url-encoded into the query rather than concatenated raw.
-     *
-     * @return void
-     */
-    public function testTheUrlIsBuiltWithQueryEncoding(): void
-    {
-        self::assertSame(
-            'https://my.hidrive.com/api/sharelink/download?id=abcdefghi',
-            new HiDriveLink('abcdefghi')->url(),
-        );
+        new HostedFile($path);
     }
 
     /**
@@ -337,7 +328,7 @@ final class ModelTest extends TestCase
             genre:       Genre::Dubstep,
             description: 'second single',
             cover:       null,
-            formats:     new Collection(HiDriveLink::class),
+            formats:     new Collection(HostedFile::class),
         );
     }
 }

@@ -158,7 +158,7 @@ src/NeuroSYS/                  ← this site
 ├── Model/          ← Release, Demo, Profile, Waveform and the enums they compose
 │   ├── Production/ ← what the .flp knows: Arrangement, Section, ProductionTime, Plugin
 │   ├── Embed/      ← Embed + SoundCloudEmbed (one track) + SoundCloudProfileEmbed (the account)
-│   └── Link/       ← FileLink + HiDriveLink
+│   └── Link/       ← FileLink + HostedFile
 ├── Service/        ← the repositories, DemoGate, DownloadLogger
 │   └── Data/       ← Record, RecordKey and the codecs: data/*.json read into typed values, and back
 ├── Support/        ← SitePath and the route table
@@ -425,8 +425,8 @@ file in place, and `--print` prints instead. See [docs/releases.md](docs/release
     "key": "F# Major",
     "genre": "Dubstep",
     "description": {"en": "both languages", "de": "beide Sprachen"},
-    "cover": "J2FXbB70A",
-    "formats": [{"type": "flac", "link": "BXRsy9S7d"}, {"type": "stems", "link": null}],
+    "cover": "ill/ill. cover.png",
+    "formats": [{"type": "flac", "link": "ill/ill..flac"}, {"type": "stems", "link": null}],
     "embed": {"trackId": 2394077313, "permalink": "ill", "secretToken": "s-dIMAqki109G"},
     "arrangement": {"ppq": 96, "sections": [{"label": "DROP", "tick": 12288}]},
     "timeSpent": 25620,
@@ -434,8 +434,8 @@ file in place, and `--print` prints instead. See [docs/releases.md](docs/release
 }
 ```
 
-Only source fields are stored, enums as their backing values; `cover` and `link` are HiDrive share
-ids, never a URL, and a `null` link is a format "not uploaded yet" (503). `description` is a plain
+Only source fields are stored, enums as their backing values; `cover` and `link` are paths
+under `/files/`, never a URL, and a `null` link is a format "not uploaded yet" (503). `description` is a plain
 string or `{en, de}` with German falling back to English. **The file is exactly what `ReleaseCodec`
 writes** — the verify script decodes and re-encodes it and fails on any byte of difference, so a
 hand edit keeps the codec's format (4-space indent, one key per line).

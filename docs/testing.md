@@ -522,7 +522,7 @@ A few tests exist to stop a specific mistake coming back, not to cover a line:
 - **The server emits no SoundCloud address.** `<soundcloud-player>` builds the widget URL, so there is
   nothing in the served page for a browser to preconnect or prefetch before the visitor consents.
   Asserted on `toElement()` in PHP and against `w.soundcloud.com` over HTTP in the verify script.
-- **The CSP names no host but HiDrive and SoundCloud.** A CDN sneaking into a future edit fails the test
+- **The CSP names no host but SoundCloud.** A CDN sneaking into a future edit fails the test
   rather than shipping — asserted against `ContentSecurityPolicy::hosts()`, so it sees the typed hosts
   rather than grepping the rendered header.
 - **The Permissions-Policy denies nothing the player asks for.** It is built with `denyAll()`, so adding a

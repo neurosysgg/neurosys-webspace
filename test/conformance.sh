@@ -132,8 +132,8 @@ fi
 check_body "no PHP errors leak into the home page"   "$BASE/"              'Warning'   absent
 check_body "no PHP errors leak into a release page"  "$BASE/releases/ill"  'Fatal'     absent
 check_body "the privacy policy is served"            "$BASE/privacy"       'Datenschutz'
-# HiDrive receives the visitor's IP on a download, so the policy has to say so.
-check_body "the privacy policy names HiDrive"        "$BASE/privacy"       'HiDrive'
+# The files come from this server alone, so the policy must not name a host they once came from.
+check_body "the privacy policy names no file host"   "$BASE/privacy"       'HiDrive'   absent
 check_body "the imprint carries a legal name"        "$BASE/imprint"       'Niclas Ahl'
 
 
@@ -149,7 +149,7 @@ check_header "  and covers subdomains"                "$BASE/"             "incl
 check_header "Content-Security-Policy is sent"        "$BASE/"             "^content-security-policy:"
 check_header "  script-src is strict"                 "$BASE/"             "script-src 'self'"
 check_header "  style-src is strict too"                "$BASE/"             "style-src 'self';"
-check_header "  only HiDrive may serve images"        "$BASE/"             "img-src 'self' https://my.hidrive.com;"
+check_header "  only this site may serve images"      "$BASE/"             "img-src 'self';"
 # data: in img-src covered nothing here and widens where bytes may come from. Asserted over HTTP as
 # well as in SecurityTest because a scheme source is what gets pasted back in to debug a broken image.
 check_no_header "  and no image may be a data: URI"  "$BASE/"             "^content-security-policy:.*data:"

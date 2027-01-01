@@ -601,7 +601,7 @@ final class ReleaseFolderTest extends TestCase
 
     /**
      * The entry is the shape `data/releases.json` already holds — the codec's own output — and what
-     * a folder cannot supply is listed beside it, each note naming the file whose share id is wanted.
+     * a folder cannot supply is listed beside it, each note naming the file whose path is wanted.
      *
      * @return void
      */
@@ -627,9 +627,12 @@ final class ReleaseFolderTest extends TestCase
         $this->assertStringNotContainsString('"embed"', $json);
 
         $notes = implode("\n", EntryWriter::notes($folder));
-        $this->assertStringContainsString('cover: the share id for ill. cover.jpg', $notes);
-        $this->assertStringContainsString('formats flac: the share id for ill..flac', $notes);
-        $this->assertStringContainsString('formats stems: the share id for 140 D#Min ill remix package.zip', $notes);
+        $this->assertStringContainsString('cover: the file under /files/ for ill. cover.jpg', $notes);
+        $this->assertStringContainsString('formats flac: the file under /files/ for ill..flac', $notes);
+        $this->assertStringContainsString(
+            'formats stems: the file under /files/ for 140 D#Min ill remix package.zip',
+            $notes,
+        );
         $this->assertStringContainsString('embed: the SoundCloud ids exist only once', $notes);
     }
 

@@ -52,7 +52,7 @@ The slug becomes the URL: `/releases/your-slug`. Entries render in file order, s
 **Write it the way the codec does.** The real file has four-space indents and one key per line, and
 the verify script decodes and re-encodes it and fails on any byte of difference — so the compact
 lines above are for reading, not for pasting in as they stand. Only source fields are stored: the
-HiDrive URL, the rendered time and the rest are computed. A field the file cannot accept is refused
+file's URL, the rendered time and the rest are computed. A field the file cannot accept is refused
 with the file and its path — `data/releases.json: ill.formats[2].type: …`.
 
 - `description` is one plain string, the same in every language, or `{"en": …, "de": …}`. English is
@@ -64,7 +64,7 @@ with the file and its path — `data/releases.json: ill.formats[2].type: …`.
 - `timeSpent` is seconds. `madeWith` is typed by hand.
 - `embed` — see below; leave it out to hide the player.
 
-Leave a format out of `formats` to hide that download card. Giving it a `null` link is different — `{"type": "flac", "link": null}` — the card still renders, but clicking it returns a plain-text 503 ("This file isn't available yet") instead of redirecting. That's the useful state while a release is staged and the HiDrive links don't exist yet. The same goes for `cover`: leave it out and the page shows the placeholder SVG.
+Leave a format out of `formats` to hide that download card. Giving it a `null` link is different — `{"type": "flac", "link": null}` — the card still renders, but clicking it returns a plain-text 503 ("This file isn't available yet") instead of redirecting. That's the useful state while a release is staged and its files aren't on the server yet. The same goes for `cover`: leave it out and the page shows the placeholder SVG.
 
 Available formats: `flac`, `mp3`, `wav`, `aiff`, `stems`, `ogg`.
 
@@ -76,37 +76,20 @@ Available genres: `Dubstep`, `Riddim`, `Halftime`, `Drum & Bass`, `Neurofunk`, `
 
 `ReleaseView` splits a trailing `!`, `.` or `?` off the title and wraps it in `.bang` so it picks up the accent colour — `hello world!` renders as `hello world` + a coloured `!`, `ill.` as `ill` + a coloured `.`. A title without trailing punctuation renders plain. Nothing to configure.
 
-## Getting HiDrive direct-download links
+## The files
 
-1. Upload the file to HiDrive (see *Uploading* below).
-2. Right-click → **Share** → **Direct download link**.
-3. Take the **`id=` value off the end** of that URL and write it as the `link` — not the whole URL.
+The server holds them, under `/files/{slug}/`, and serves them as static files. A `link` or `cover` is
+the path below `/files/`, with the file's name as it is on disk:
 
 ```
-https://my.hidrive.com/api/sharelink/download?id=BXRsy9S7d
-                                                 └── this bit ──┘
-
-{"type": "flac", "link": "BXRsy9S7d"}
+{"type": "flac", "link": "ill/ill..flac"}
 ```
 
-`HiDriveLink` builds the endpoint back around the id, so the URL shape lives in one place
-(`src/NeuroSYS/Model/Link/HiDriveLink.php`) instead of being repeated per file. Ids are exactly 9 alphanumeric
-characters and anything else throws when `data/releases.json` is read — a truncated id fails immediately and
-loudly rather than 404ing from HiDrive when someone clicks. If HiDrive ever changes the id format, widen
-`ID_PATTERN` in that class.
+`HostedFile` (`src/NeuroSYS/Model/Link/HostedFile.php`) encodes it into the URL and refuses anything
+that isn't a slug and a file name when `data/releases.json` is read. The files aren't in the
+repository: `public/files/` is ignored. On the box they are a read-only disk (box's `docs/public.md`).
 
-**Take the *direct download* link, not the share page link.** HiDrive's UI offers both and they look alike, but
-the share page (`https://my.hidrive.com/share/…`) serves an HTML viewer, not the file — it works as neither an
-`<img src>` nor a download redirect.
-
-These links bypass the router entirely once clicked — the 303 redirect sends the browser straight to HiDrive.
-
-**Share links have to be made in the web UI.** They're a HiDrive service feature, not a filesystem one, so SFTP can't mint them.
-The REST API (`https://api.hidrive.strato.com/2.1/sharelink`) can, but it needs OAuth2 client credentials that STRATO issues manually —
-*up to 72 hours* after you register an app at <https://developer.hidrive.com/get-api-key/>. Worth doing once if you want this automated
-for future releases; not a same-day option.
-
-## Uploading to HiDrive
+## The backup on HiDrive
 
 SSH key auth is set up (`~/.ssh/id_ed25519_hidrive`, `Host hidrive` in `~/.ssh/config`). The account is a restricted shell — no
 interactive login — but sftp, scp, rsync and git all work over it. Release files live under
@@ -122,7 +105,7 @@ Name the uploaded files the way the release is titled — `ill..flac`, `ill. cov
 
 ## Cover art
 
-Upload the cover image to HiDrive and grab a direct-download link (same process as audio files). Write its share id as `cover`. Leave `cover` out entirely and the view renders the placeholder SVG; it also falls back to the placeholder if a configured image fails to load.
+Put the cover beside the release's other files and write its path as `cover`. Leave `cover` out entirely and the view renders the placeholder SVG; it also falls back to the placeholder if a configured image fails to load.
 
 Recommended: 1400×1400 px minimum, square, JPEG.
 
@@ -250,15 +233,15 @@ Built from the ones `ill.` and `hello world!` shipped with — both are kept in
 - [ ] Build the stems package → `<bpm> <key> <title> remix package.zip` (`REMIX PACKAGE/stems/` + the MIDI)
 - [ ] Export web covers → `web/<title> cover.png` (2048²) and `web/<title> cover.jpg` (1400²)
 - [ ] `php tools/stage-release.php <folder> --check` — clean before anything is uploaded
-- [ ] Upload the folder to HiDrive over SFTP (see [Uploading to HiDrive](#uploading-to-hidrive)), verified
+- [ ] Upload the folder to HiDrive over SFTP (see [The backup on HiDrive](#the-backup-on-hidrive)), verified
       byte-for-byte
-- [ ] **Create share links in the HiDrive web UI** for the cover and every format → `cover` and `formats`
+- [ ] **Put the cover and every format on the server**, and their paths into `cover` and `formats`
 - [ ] SoundCloud: upload private (`release-track --upload`, or by hand) and take the three ids → `embed`
 - [ ] `php tools/stage-release.php <folder>` writes the entry; fill in what it lists on stderr — share ids,
       description, credits
 - [ ] `composer verify`
 - [ ] Deploy — `./deploy.sh`, because it ships `data/`
-- [ ] Test every download link live — each 303s to the right HiDrive id
+- [ ] Test every download link live — each 303s to the right file
 - [ ] Mobile check on an actual phone — no horizontal overflow at 375px, and the consent gate swaps in the
       real iframe
 - [ ] Publish the track in SoundCloud's own interface on release day — the secret-token embed keeps working

@@ -43,7 +43,7 @@ enum SitePath: string implements Path
     /** One release. */
     case Release = '/releases/{slug}';
 
-    /** One release's download for one format — a 303 to the file host, or a 503 if unstaged. */
+    /** One release's download for one format — a 303 to the file under /files/, or a 503 if unstaged. */
     case Download = '/releases/{slug}/{format}';
 
     /** One demo, behind its own password. */

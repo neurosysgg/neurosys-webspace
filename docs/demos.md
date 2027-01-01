@@ -4,10 +4,10 @@ Unreleased work, behind a password, at `/demos/{slug}`. One password per demo, m
 shown once.
 
 It is the half of the catalogue that comes before a release, and it is arranged the opposite way
-round on purpose. A release is a public page pointing at HiDrive; a demo is a private page **and**
+round on purpose. A release is a public page with public files; a demo is a private page **and**
 private bytes — the audio lives under `data/`, outside the webroot, so the only route to it is a PHP
-route that asks for the password first. That is the difference in one sentence: **a share link
-outlives the password, and a demo route does not.**
+route that asks for the password first. That is the difference in one sentence: **a public
+file asks nobody for a password, and a demo route does.**
 
 Nothing about a demo is published. There is no `/demos` index, no link to one anywhere, and
 `data/demos.json` is gitignored because `origin` is a public GitHub repository and these are titles

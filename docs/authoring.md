@@ -46,8 +46,7 @@ taken from a tag are not equally trustworthy. For a folder with no project to re
 ```
 
 **Nothing is emitted while a check FAILs**, and that is the point of the ordering: a folder that is
-not ready is not one to be minting HiDrive share links against, because a link is bound to the bytes
-it was minted for.
+not ready is not one to put on the server.
 
 **It writes a new entry and never replaces one.** A slug already in `data/releases.json` is refused
 and nothing is written, because the entry there carries a description and share ids typed in by
@@ -118,8 +117,7 @@ new enum case, which is a decision rather than a lookup.
 - **`description`** — `"wub wub"`, `"debut single"`. Editorial, with nothing to derive it from. The
   staged `""` is a plain string, which reads the same in both languages; once the line has its German
   it becomes `{"en": "…", "de": "…"}` — see [frontend.md](frontend.md#words--the-catalogs).
-- **HiDrive share ids** — minted by hand in the web UI. The REST API can do it, but the OAuth
-  credentials take STRATO up to 72 hours to issue; see [releases.md](releases.md).
+- **The files' paths** — typed in once the files are on the server; see [releases.md](releases.md).
 - **SoundCloud `trackId` / `permalink` / `secretToken`** — they do not exist until the track is up.
   `release-track` uploads it and fills them in; see [Uploading the track](#uploading-the-track).
 - **`madeWith`**, which is a different kind of unknown. The vendor and product names — `Serum2`,
@@ -141,8 +139,7 @@ without changing its shape. `ReleaseFolderTest` asserts that by reading the writ
 through the codec and checking the `Release` it produces.
 
 JSON has no comment to leave beside a field, so what is still to fill in by hand is said on stderr,
-naming the file each share id is for — the thing worth having to hand while standing in HiDrive's
-web UI:
+naming the file each path is for:
 
 ```
   wrote 'ill' into data/releases.json, first
@@ -150,9 +147,9 @@ web UI:
   still to fill in by hand:
 
       description: editorial — nothing in the folder supplies it
-      cover: the share id for ill. cover.jpg
-      formats flac: the share id for ill..flac
-      formats stems: the share id for 140 D#Min ill remix package.zip
+      cover: the file under /files/ for ill. cover.jpg
+      formats flac: the file under /files/ for ill..flac
+      formats stems: the file under /files/ for 140 D#Min ill remix package.zip
       embed: the SoundCloud ids exist only once the track is uploaded — release-track --upload writes them in
       madeWith: candidates the project names — credit the ones worth crediting: …
 ```

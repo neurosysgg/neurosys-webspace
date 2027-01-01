@@ -16,8 +16,8 @@ use Phpanta\Support\Collection;
  * full**. Neither could quote what it interpolated, because a quote written into a literal is just
  * a character; a title or a path carrying a space or a `"` produced a command line that read wrong.
  *
- * So the quoting is the whole job, and it is the same job {@link \NeuroSYS\Model\Link\HiDriveLink}
- * does for a share id and {@link Terminal} does for a row: the caller states the parts, and the
+ * So the quoting is the whole job, and it is the same job {@link \NeuroSYS\Model\Link\HostedFile}
+ * does for a path and {@link Terminal} does for a row: the caller states the parts, and the
  * object decides how they go together.
  *
  * **This is not a security boundary and must not be read as one.** The result is assigned to

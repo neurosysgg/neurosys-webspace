@@ -12,7 +12,7 @@ use NeuroSYS\Model\Embed\SoundCloudPlayerStyle;
 use NeuroSYS\Model\Format;
 use NeuroSYS\Model\Genre;
 use NeuroSYS\Model\Link\FileLink;
-use NeuroSYS\Model\Link\HiDriveLink;
+use NeuroSYS\Model\Link\HostedFile;
 use NeuroSYS\Model\MusicalKey;
 use NeuroSYS\Model\Production\Arrangement;
 use NeuroSYS\Model\Production\Plugin;
@@ -27,8 +27,8 @@ use stdClass;
 /**
  * The ReleaseCodec class. `data/releases.json` read into {@link Release}s, and written back out of them.
  *
- * **The file holds what a release is made of, never what is worked out from it**: a HiDrive share
- * id rather than its URL, a section's tick rather than its timestamp, the time spent in seconds
+ * **The file holds what a release is made of, never what is worked out from it**: a file's
+ * path rather than its URL, a section's tick rather than its timestamp, the time spent in seconds
  * rather than as it is shown. Enums are written as their values — `"D# Minor"`, `"Dubstep"`,
  * `"flac"` — and a description as its text in each language, or as one string that reads the same
  * in all of them.
@@ -153,13 +153,13 @@ final readonly class ReleaseCodec
     }
 
     /**
-     * @param string|null $shareId
+     * @param string|null $path
      * @return FileLink|null
-     * @throws ReleaseVerificationException if it is not a share id.
+     * @throws ReleaseVerificationException if it is not a path under /files/.
      */
-    private static function link(?string $shareId): ?FileLink
+    private static function link(?string $path): ?FileLink
     {
-        return $shareId === null ? null : new HiDriveLink($shareId);
+        return $path === null ? null : new HostedFile($path);
     }
 
     /**
@@ -171,9 +171,9 @@ final readonly class ReleaseCodec
     {
         return match (true) {
             $link === null                => null,
-            $link instanceof HiDriveLink  => $link->shareId,
+            $link instanceof HostedFile   => $link->path,
             default => throw new ReleaseVerificationException(sprintf(
-                'A %s cannot be written to the releases file, which holds HiDrive share ids.',
+                'A %s cannot be written to the releases file, which holds paths under /files/.',
                 get_debug_type($link),
             )),
         };

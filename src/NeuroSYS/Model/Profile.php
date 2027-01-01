@@ -16,7 +16,7 @@ use Phpanta\Support\BareString;
  * error. The footer asks the
  * platform for its own label, icon and height, so all this has to carry is the pairing.
  *
- * The URL is verified the way {@link Link\HiDriveLink}'s share id is, and for the same reason: it
+ * The URL is verified the way {@link Link\HostedFile}'s path is, and for the same reason: it
  * is the one address on this site that arrives as free text from a data file rather than being
  * built from parts. {@link \Phpanta\View\Html\Element} would refuse a `javascript:` URL at
  * render time regardless — but that is the backstop, and a backstop reports the fault on whatever

@@ -29,9 +29,9 @@ use Phpanta\Support\SearchableCollection;
  * `HttpMethod::tryFrom()` return null rather than assume GET.
  *
  * The three facts a folder cannot know are not here at all: the description is editorial, the
- * HiDrive share ids are minted in a web UI, and the SoundCloud ids do not exist until the track is
- * uploaded. `Release` already models that half-state, so {@link EntryWriter} can emit a renderable
- * entry without them.
+ * paths under `/files/` are typed in once the files are on the server, and the SoundCloud ids do
+ * not exist until the track is uploaded. `Release` already models that half-state, so
+ * {@link EntryWriter} can emit a renderable entry without them.
  */
 final readonly class ReleaseFolder
 {

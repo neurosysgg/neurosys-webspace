@@ -11,7 +11,7 @@ namespace NeuroSYS\Tool\Midi;
  * counts velocity to 128 where MIDI stops at 127, writes keys up to 131 where MIDI stops at 127,
  * and lets a note last no time at all where MIDI has no such thing. Every one of those is a value
  * that has to be dealt with *somewhere*, and a constructor that throws is how this codebase says
- * where — the same arrangement as `HiDriveLink` refusing a share id that is not nine characters.
+ * where — the same arrangement as `HostedFile` refusing a path that is not a slug and a file name.
  *
  * What it does **not** do is clamp. Deciding that a velocity of 128 becomes 127, or that a key of
  * 130 is dropped rather than lowered an octave, is a decision about a particular project and

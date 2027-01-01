@@ -23,9 +23,8 @@ static const CSERVE_ROUTE ROUTES[] = {
     {CSERVE_GET, "/language/{language}", ns_language, 0},
 };
 
-static const char *const IMAGES[] = {NS_FILE_HOST, NULL};
 static const char *const FRAMES[] = {NS_PLAYER_HOST, NULL};
-static const CSERVE_SECURITY SECURITY = {.img = IMAGES, .frame = FRAMES};
+static const CSERVE_SECURITY SECURITY = {.frame = FRAMES};
 
 /* that the site is read-only, in the visitor's language (405), naming
  * the methods allow takes */

@@ -281,13 +281,13 @@ final class ResponseTest extends TestCase
     /**
      * @return void
      */
-    public function testADownloadRedirectsToTheFileHostWithSeeOther(): void
+    public function testADownloadRedirectsToTheHostedFileWithSeeOther(): void
     {
         $answer = self::answer(new DownloadController('hello-world', 'flac'), '/releases/hello-world/flac');
 
         self::assertSame(HttpStatusCode::SeeOther, $answer->status());
-        self::assertStringStartsWith(
-            'https://my.hidrive.com/api/sharelink/download?id=',
+        self::assertSame(
+            '/files/hello-world/hello%20world%21.flac',
             $answer->header(ResponseHeader::Location)?->value->render() ?? '',
         );
     }
@@ -393,7 +393,7 @@ final class ResponseTest extends TestCase
         self::assertNotSame([], $lines);
         self::assertStringContainsString((string) array_first($lines), $html);
         self::assertStringContainsString((string) array_last($lines), $html);
-        self::assertStringContainsString('HiDrive', $html);
+        self::assertStringNotContainsString('HiDrive', $html);
     }
 
     /**

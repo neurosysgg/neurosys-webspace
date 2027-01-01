@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace NeuroSYS\Model\Link;
 
 /**
- * The FileLink interface. A file hosted somewhere off-site that the release links to.
+ * The FileLink interface. A file that the release links to.
  *
- * Implementations own their host's URL shape so that release data can name just the
+ * Implementations own their URL's shape so that release data can name just the
  * file — an id, a key, a path — instead of repeating a full URL per entry.
  *
  * Deliberately not {@link \Stringable}: an implicit string conversion would let a link
@@ -16,7 +16,7 @@ namespace NeuroSYS\Model\Link;
 interface FileLink
 {
     /**
-     * Returns the absolute URL this link resolves to.
+     * Returns the URL this link resolves to: absolute, or a path on this site.
      *
      * @return string
      */

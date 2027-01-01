@@ -43,11 +43,10 @@ use Phpanta\View\Shell;
  * 2. **environment** — which third-party origins are reachable, what is switched on;
  * 3. **already stated twice** — a fact two files had their own copy of.
  *
- * The third is what made this worth writing. `https://my.hidrive.com` was in {@link
- * Model\Link\HiDriveLink} and again in {@link Http\SecurityHeaders}; change one and the covers keep
- * loading right up until the CSP blocks them. `https://w.soundcloud.com` was in the CSP and again in
- * `SoundCloudPlayer.ts`, in a different language. The name `neuro.SYS` was in eleven places. The
- * `data/` directory was derived seven times, two of them by a different idiom.
+ * The third is what made this worth writing. `https://w.soundcloud.com` was in the CSP
+ * and again in `SoundCloudPlayer.ts`, in a different language; change one and the player is
+ * blocked. The name `neuro.SYS` was in eleven places. The `data/` directory was derived seven
+ * times, two of them by a different idiom.
  *
  * **Identity stays constant, not a method on the booted app**, so a `php -r` line and the
  * client's parity test can read `Site::NAME` without booting anything. Paths are methods, because
@@ -95,15 +94,6 @@ final class Site extends App
     public const string UPDATE_KEY = '.config/neurosys/update.key';
 
     // ───────────────────────── third-party origins ─────────────────────────
-
-    /**
-     * Where release files and cover art are hosted.
-     *
-     * Named once because it is a fact with two readers that fail apart: {@link
-     * Model\Link\HiDriveLink} builds download URLs from it, and the CSP's `img-src` has to allow the
-     * same origin or every cover is blocked with the links still perfectly valid.
-     */
-    public const string FILE_HOST = 'https://my.hidrive.com';
 
     /**
      * The SoundCloud widget origin.
@@ -223,9 +213,9 @@ final class Site extends App
     }
 
     /**
-     * The two third-party origins the site loads from: covers from the file host, and the player's
-     * iframe from SoundCloud's widget host. Each is also read by the code that builds its URLs,
-     * which is why they are constants above rather than written out here.
+     * The one third-party origin the site loads from: the player's iframe, from SoundCloud's widget
+     * host. The code that builds its URL reads it too, which is why it is a constant above rather
+     * than written out here. Covers and downloads are this origin's own ({@link Model\Link\HostedFile}).
      *
      * @param CspDirective $directive
      * @return Collection<CspSource>
@@ -233,7 +223,6 @@ final class Site extends App
     public function contentHosts(CspDirective $directive): Collection
     {
         return new Collection(CspSource::class)->with(...match ($directive) {
-            CspDirective::ImgSrc   => [new CspHost(self::FILE_HOST)],
             CspDirective::FrameSrc => [new CspHost(self::PLAYER_HOST)],
             default                => [],
         });
@@ -286,8 +275,8 @@ final class Site extends App
      *
      * **Outside the webroot, and that is the feature.** Apache serves `public/`; these files are
      * not under it, so the only route to them is {@link Controller\DemoAudioController} and the
-     * only way past that is the demo's password. A release's files are on HiDrive behind a share
-     * URL that outlives any password; a demo's are here.
+     * only way past that is the demo's password. A release's files are public, under
+     * `/files/`; a demo's are here.
      *
      * Derived in one place because two very different callers want it — the controller resolving a
      * request, and `tools/stage-demo.php` writing the files in the first place — and a tool that

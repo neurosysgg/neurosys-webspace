@@ -128,13 +128,13 @@ The site's half is the redirect, and what the verify script holds the build to:
 ### 2. Response headers — typed, and sent before anything can fail
 
 The framework's — see [phpanta/docs/security.md](../phpanta/docs/security.md#response-headers--typed-and-sent-before-anything-can-fail).
-The site widens the framework's strict policy in exactly two places, both from
-`Site::contentHosts()`: its images come from HiDrive and its player is SoundCloud's. HSTS and
+The site widens the framework's strict policy in exactly one place, from
+`Site::contentHosts()`: its player is SoundCloud's. HSTS and
 `Permissions-Policy` are the framework's defaults, unwidened. The policy as sent:
 
 ```
 Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self';
-    img-src 'self' https://my.hidrive.com; frame-src https://w.soundcloud.com;
+    img-src 'self'; frame-src https://w.soundcloud.com;
     base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
 ```
 
@@ -226,8 +226,8 @@ and it fails the suite. The comparison itself is the framework's, `Auth::matches
   level out.
 - **A demo's password gates the bytes, not only the page.** Its audio is under `data/`, which the web
   server does not serve, so `DemoAudioController` is the only route to it and it asks the same
-  question. That is deliberately unlike a release, whose download is a `303` to a HiDrive share URL —
-  a capability that can be forwarded and that outlives any password change. The gated responses also
+  question. That is deliberately unlike a release, whose download is a `303` to a public
+  file under `/files/`. The gated responses also
   carry `no-store, private`, no `ETag` (so no `304` on a guessed validator) and
   `X-Robots-Tag: noindex, nofollow, noarchive`. See [demos.md](demos.md).
 
@@ -268,14 +268,14 @@ The site's side of it:
 ### Input validation at the boundary it is written
 
 The framework's — see [phpanta/docs/security.md](../phpanta/docs/security.md#input-validation-at-the-boundary-it-is-written).
-Two of the site's own types hold the same line, so a bad share id in `data/releases.json` or a bad
-URL in `data/profiles.json` throws when the file is read rather than `404`ing from HiDrive or
+Two of the site's own types hold the same line, so a bad path in `data/releases.json` or a bad
+URL in `data/profiles.json` throws when the file is read rather than as a `404` or
 rendering a dead link. `Record` reads every field and names the file and path it refuses —
 `data/releases.json: ill.formats[2].type: …`:
 
 | Type | Invariant |
 |---|---|
-| `HiDriveLink` | share id is exactly nine alphanumerics |
+| `HostedFile` | a slug and a file name, nothing that climbs out |
 | `Profile` | an absolute `https://` URL |
 
 Every bad-input test provider — the framework's types' included — carries a trailing-newline case.

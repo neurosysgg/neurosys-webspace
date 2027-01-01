@@ -13,7 +13,7 @@ use NeuroSYS\Model\Embed\SoundCloudEmbed;
 use NeuroSYS\Model\Embed\SoundCloudPlayerStyle;
 use NeuroSYS\Model\Format;
 use NeuroSYS\Model\Genre;
-use NeuroSYS\Model\Link\HiDriveLink;
+use NeuroSYS\Model\Link\HostedFile;
 use NeuroSYS\Model\MusicalKey;
 use NeuroSYS\Model\Platform;
 use NeuroSYS\Model\Production\Arrangement;
@@ -72,7 +72,7 @@ final class ViewTest extends TestCase
         return new ReleaseView(
             $this->release(
                 embed:       new SoundCloudEmbed(trackId: 1, permalink: 'x'),
-                formats:     [new Format(ReleaseFormat::FLAC, new HiDriveLink('BXRsy9S7d'))],
+                formats:     [new Format(ReleaseFormat::FLAC, new HostedFile('ill/ill..flac'))],
                 arrangement: $this->arrangement(),
             ),
             'ill',
@@ -122,7 +122,7 @@ final class ViewTest extends TestCase
     /**
      * @param string           $title
      * @param ?SoundCloudEmbed $embed
-     * @param ?HiDriveLink     $cover
+     * @param ?HostedFile     $cover
      * @param list<Format>     $formats
      * @param ?Arrangement     $arrangement
      * @return Release
@@ -130,7 +130,7 @@ final class ViewTest extends TestCase
     private function release(
         string $title = 'ill.',
         ?SoundCloudEmbed $embed = null,
-        ?HiDriveLink $cover = null,
+        ?HostedFile $cover = null,
         array $formats = [],
         ?Arrangement $arrangement = null,
     ): Release {
@@ -291,11 +291,11 @@ final class ViewTest extends TestCase
      */
     public function testUsesTheConfiguredCoverWhenThereIsOne(): void
     {
-        $html = new ReleaseView($this->release(cover: new HiDriveLink('J2FXbB70A')), 'x')
+        $html = new ReleaseView($this->release(cover: new HostedFile('ill/ill. cover.png')), 'x')
             ->content()
             ->render(0, Language::English);
 
-        self::assertStringContainsString('id=J2FXbB70A', $html);
+        self::assertStringContainsString('/files/ill/ill.%20cover.png', $html);
     }
 
     // ─────────────────────────── the consent gate ───────────────────────────
@@ -597,7 +597,7 @@ final class ViewTest extends TestCase
     public function testEveryDownloadCardBypassesTheSpaRouter(): void
     {
         $html = new ReleaseView($this->release(
-            formats: [new Format(ReleaseFormat::FLAC, new HiDriveLink('BXRsy9S7d'))],
+            formats: [new Format(ReleaseFormat::FLAC, new HostedFile('ill/ill..flac'))],
         ), 'ill')->content()->render(0, Language::English);
 
         preg_match_all('/<download-card[^>]*>\s*<a([^>]*)>/', $html, $m);
@@ -611,14 +611,14 @@ final class ViewTest extends TestCase
     /**
      * @return void
      */
-    public function testDownloadCardsPointAtTheRouteNotTheFileHost(): void
+    public function testDownloadCardsPointAtTheRouteNotTheFile(): void
     {
         $html = new ReleaseView($this->release(
-            formats: [new Format(ReleaseFormat::FLAC, new HiDriveLink('BXRsy9S7d'))],
+            formats: [new Format(ReleaseFormat::FLAC, new HostedFile('ill/ill..flac'))],
         ), 'ill')->content()->render(0, Language::English);
 
         self::assertStringContainsString('href="/releases/ill/flac"', $html);
-        self::assertStringNotContainsString('hidrive', $html);
+        self::assertStringNotContainsString('/files/', $html);
     }
 
     /**

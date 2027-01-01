@@ -28,7 +28,7 @@ use stdClass;
  * nothing.
  *
  * **What it cannot know it lists, rather than writes** — {@link self::notes()}. JSON has no comment
- * to leave beside a field, so the share id each link still wants, the SoundCloud ids that do not
+ * to leave beside a field, so the path each link still wants, the SoundCloud ids that do not
  * exist before an upload, and the plugin names scraped out of the project (candidates for a person
  * to trim, not facts) are said on stderr, naming the file each one is for: the thing worth having
  * to hand while standing in HiDrive's web UI.
@@ -99,14 +99,14 @@ final readonly class EntryWriter
     {
         $notes = [sprintf('%s: editorial — nothing in the folder supplies it', RecordKey::Description->value)];
         $notes[] = sprintf(
-            '%s: the share id for %s',
+            '%s: the file under /files/ for %s',
             RecordKey::Cover->value,
             $folder->cover?->name() ?? 'the cover',
         );
 
         foreach ($folder->formats() as $format) {
             $notes[] = sprintf(
-                '%s %s: the share id for %s',
+                '%s %s: the file under /files/ for %s',
                 RecordKey::Formats->value,
                 $format->value,
                 $folder->fileFor($format)?->name() ?? $format->value,

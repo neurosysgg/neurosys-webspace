@@ -6,7 +6,7 @@ namespace NeuroSYS\Test\Unit;
 
 use NeuroSYS\Model\Embed\SoundCloudEmbed;
 use NeuroSYS\Model\Genre;
-use NeuroSYS\Model\Link\HiDriveLink;
+use NeuroSYS\Model\Link\HostedFile;
 use NeuroSYS\Model\MusicalKey;
 use NeuroSYS\Model\Release;
 use NeuroSYS\Model\ReleaseFormat;
@@ -389,7 +389,7 @@ final class ReleaseTrackTest extends TestCase
 
     /**
      * **After an upload, the player goes into the entry that is there, and nothing else changes.**
-     * The entry carries a description and share ids typed in since it was staged; writing the
+     * The entry carries a description and paths typed in since it was staged; writing the
      * folder's entry over it would put every one of them back to empty.
      *
      * @return void
@@ -405,7 +405,7 @@ final class ReleaseTrackTest extends TestCase
             $staged->key,
             $staged->genre,
             'typed in since',
-            new HiDriveLink('J2FXbB70A'),
+            new HostedFile('ill/ill. cover.png'),
             $staged->formats,
         );
         (void) EntryFile::releases($file)->prepend('ill', $typed);
@@ -427,7 +427,8 @@ final class ReleaseTrackTest extends TestCase
             self::assertInstanceOf(Release::class, $release);
             self::assertSame(2394077313, $release->embed?->trackId);
             self::assertSame('typed in since', $release->description->in(Language::English));
-            self::assertSame('J2FXbB70A', $release->cover instanceof HiDriveLink ? $release->cover->shareId : null);
+            self::assertInstanceOf(HostedFile::class, $release->cover);
+            self::assertSame('ill/ill. cover.png', $release->cover->path);
         } finally {
             $fixtures->remove();
         }

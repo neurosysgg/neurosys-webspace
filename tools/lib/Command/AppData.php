@@ -390,7 +390,6 @@ final readonly class AppData implements Command
             '#define NS_NAME ' . self::c(Site::NAME),
             '#define NS_EMAIL ' . self::c(Site::EMAIL),
             '#define NS_DEMO_USER ' . self::c(Site::DEMO_USER),
-            '#define NS_FILE_HOST ' . self::c(Site::FILE_HOST),
             '#define NS_PLAYER_HOST ' . self::c(Site::PLAYER_HOST),
             '#define NS_COVER_PLACEHOLDER ' . self::c(Site::COVER_PLACEHOLDER),
             '#define NS_STYLESHEET ' . self::c(AssetManifest::STYLESHEET),

@@ -35,6 +35,10 @@ data/admin.php
 data/demos.json
 data/demos/
 
+# A release's files, served as /files/ (src/NeuroSYS/Model/Link/HostedFile.php): hundreds of MB,
+# and on the server alone.
+public/files/
+
 # Composer dev dependencies (PHPUnit) — dev-only, never deployed
 /vendor/
 .phpunit.cache/

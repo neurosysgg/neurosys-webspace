@@ -120,7 +120,7 @@ final readonly class FolderReport
      * way, what it still wants by hand.
      *
      * `stage-release` writes a new entry and refuses a slug already there, since the entry there
-     * carries a description and share ids typed in by hand. `release-track` after an upload is the
+     * carries a description and paths typed in by hand. `release-track` after an upload is the
      * other case: it puts the player into the entry that is there, touching nothing else, and writes
      * the whole entry only where there is none yet.
      *

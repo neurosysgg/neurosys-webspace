@@ -106,7 +106,7 @@ which follows its test app's one route. What this site puts on that road:
   seam and nothing else — it is how the "format staged, no link yet" branch is exercised without a
   real release. A full page is drawn inside [`Layout`](../src/NeuroSYS/Layout.php), the app's shell.
 - **Downloads.** `/releases/{slug}/{format}` calls `DownloadLogger` and answers with a 303 to the
-  HiDrive direct-download link. The logger reads `HTTP_REFERER` through `ServerVariable::Referer`
+  file under `/files/`. The logger reads `HTTP_REFERER` through `ServerVariable::Referer`
   rather than from the `Request`, deliberately: the read has to stay *behind* the
   `DOWNLOAD_LOGGING` guard, and an argument would be evaluated in front of it. The header lost an
   `r` in 1996 and `DownloadLogEntry::$referrer`, the property it fills, did not.
@@ -142,7 +142,7 @@ there is nothing to share.
 
 The repositories read through `Service/Data/`. `ReleaseCodec` and `DemoCodec` turn a file into
 typed values and back — only source fields are stored, enums as their backing values, and anything
-derived (a HiDrive URL, a rendered time) is computed. Both stand on `Record`, a typed reader of one
+derived (a file's URL, a rendered time) is computed. Both stand on `Record`, a typed reader of one
 JSON object whose every refusal names the file and the path —
 `data/releases.json: ill.formats[2].type: …` — as a `ReleaseVerificationException`, and on
 `RecordKey`, the vocabulary of keys. The tools write through the same codecs, so an entry a tool
@@ -174,8 +174,8 @@ Typed value objects and enums: `Release`, `Format`, `Demo`, `DemoTrack`, `Profil
 
 Two sub-namespaces exist so a release can name a thing without knowing where it lives:
 
-- **`Link/`** — `FileLink` is an interface with one method, `url()`. `HiDriveLink` builds a
-  direct-download URL from a 9-character share id. Another host is a new class and no change
+- **`Link/`** — `FileLink` is an interface with one method, `url()`. `HostedFile` builds
+  the URL of a file on this server from its path under `/files/`. Another host is a new class and no change
   anywhere else. Deliberately **not** `Stringable`: an implicit conversion would let a link slip
   into a string unnoticed.
 - **`Embed/`** — `Embed` is what a `Release` holds. `SoundCloudEmbed` implements it.
@@ -183,8 +183,8 @@ Two sub-namespaces exist so a release can name a thing without knowing where it 
   *provider*, and a profile player assignable to a release would be nonsense. See
   [frontend.md](frontend.md#the-embed-hierarchy) for the client half, where the two do share a base.
 
-**A value that arrives as free text is a value object with a `verify()`** — `HiDriveLink` (a share
-id), `Profile` (a URL), `Release` (a positive bpm) — and each throws a `ReleaseVerificationException`
+**A value that arrives as free text is a value object with a `verify()`** — `HostedFile` (a
+path), `Profile` (a URL), `Release` (a positive bpm) — and each throws a `ReleaseVerificationException`
 while `data/` is being loaded, naming the offending value, rather than surfacing later as a broken
 link nobody clicks. `Profile::url` is checked there *and* again by `Element` at render time: the
 renderer is the backstop and reports the fault on whatever page draws the footer; the constructor
@@ -330,8 +330,7 @@ and a name is a cheaper thing to live with than a check in two places.
 facts about *this site* rather than about any of its code. It is deliberately narrow, as `Config`
 was before it: a constant earns a place only by being **identity** (name, handle, address, origin),
 **environment** (reachable origins, the update key's path, switches), or **already stated twice** —
-which is why it holds the HiDrive origin (`HiDriveLink` and the CSP both need it; drift and covers
-load right up until the policy blocks them), the SoundCloud player host (the CSP and
+which is why it holds the SoundCloud player host (the CSP and
 `SoundCloudPlayer.ts`; drift and our own policy blocks the player with nothing on the page to explain
 it), and the site's name. Identity stays constant, so a `php -r` line and the client's parity test
 read `Site::NAME` without booting anything; the paths hang off the deployment, which is the app's.
@@ -345,7 +344,7 @@ same parity test as the enums. Not the rest: the paths and the logging switch ar
 business.
 
 **What stays put**, because it means nothing outside the file that owns it: `CspHost`'s origin
-pattern, `HiDriveLink`'s share-id pattern, SoundCloud's accent and attribution styling,
+pattern, `HostedFile`'s share-id pattern, SoundCloud's accent and attribution styling,
 `Navigation`'s event name. Moving those here would only make them reachable from everywhere.
 
 ---
@@ -461,7 +460,7 @@ final readonly class SomeHostLink implements FileLink
 }
 ```
 
-Then give it a shape in `ReleaseCodec`, which stores a link as a HiDrive share id today and refuses
+Then give it a shape in `ReleaseCodec`, which stores a link as a path under `/files/` today and refuses
 any other `FileLink` it is asked to write. `Release`, `Format`, `DownloadController` and
 `ReleaseView` need no change — they all hold the interface. Add the host's origin to `Site`, and to `img-src` in
 `Site::contentHosts()` if covers load from it.
@@ -512,7 +511,7 @@ every existing one does, and that is what makes the failure self-service. Anchor
 ## Traps worth knowing
 
 - **`$` is not "the end" in PCRE.** It also matches immediately before a trailing newline.
-  `Route::matches()`, `Profile::URL_PATTERN` and `HiDriveLink::ID_PATTERN` all use `\z`.
+  `Route::matches()`, `Profile::URL_PATTERN` and `HostedFile::PATH_PATTERN` all use `\z`.
 - **`parse_url()` signals failure with `false`, not `null`.** That is why `Request::path()` uses
   `Uri\Rfc3986\Uri::parse()` — `??` reads as a guard and only *is* one against null.
 - **`file()` and `file_get_contents()` fail in two ways each.** `file()` returns `false` on an

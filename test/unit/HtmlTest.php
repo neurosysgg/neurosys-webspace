@@ -551,7 +551,7 @@ final class HtmlTest extends TestCase
         yield 'a page'        => ['/imprint'];
         yield 'a download'    => ['/releases/ill/flac'];
         yield 'mailto'        => ['mailto:neuro.sys@neurosys.gg'];
-        yield 'the file host' => ['https://my.hidrive.com/api/sharelink/download?id=BXRsy9S7d'];
+        yield 'a hosted file' => ['/files/ill/140%20D%23Min%20ill%20remix%20package.zip'];
     }
 
     /**

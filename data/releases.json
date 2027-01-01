@@ -8,23 +8,23 @@
             "en": "wub wub",
             "de": "wub wub"
         },
-        "cover": "J2FXbB70A",
+        "cover": "ill/ill. cover.png",
         "formats": [
             {
                 "type": "flac",
-                "link": "BXRsy9S7d"
+                "link": "ill/ill..flac"
             },
             {
                 "type": "wav",
-                "link": "RVg8LBS4A"
+                "link": "ill/ill..wav"
             },
             {
                 "type": "mp3",
-                "link": "CPJy7AVIu"
+                "link": "ill/ill..mp3"
             },
             {
                 "type": "stems",
-                "link": "D2PUDjoII"
+                "link": "ill/140 D#Min ill remix package.zip"
             }
         ],
         "embed": {
@@ -95,23 +95,23 @@
             "en": "debut single",
             "de": "debütsingle"
         },
-        "cover": "PFGaSOmtM",
+        "cover": "hello-world/hello world! cover.png",
         "formats": [
             {
                 "type": "flac",
-                "link": "ebiFGBt52"
+                "link": "hello-world/hello world!.flac"
             },
             {
                 "type": "wav",
-                "link": "QX98AVCDz"
+                "link": "hello-world/hello world!.wav"
             },
             {
                 "type": "mp3",
-                "link": "GATvNadI8"
+                "link": "hello-world/hello world!.mp3"
             },
             {
                 "type": "stems",
-                "link": "O6PtraldH"
+                "link": "hello-world/140 F#Maj hello world remix package.zip"
             }
         ],
         "embed": {

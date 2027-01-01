@@ -380,7 +380,7 @@ final class ServiceTest extends TestCase
     }
 
     /**
-     * The URL is verified the way HiDriveLink's share id is, and for the same reason: it is the one
+     * The URL is verified the way HostedFile's path is, and for the same reason: it is the one
      * address on the site that arrives as free text from a data file instead of being built from
      * parts. Element refuses a `javascript:` href at render regardless — but that is the backstop,
      * and a backstop reports the fault on whatever page happens to draw the footer. Here it is

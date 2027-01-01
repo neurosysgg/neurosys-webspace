@@ -153,7 +153,7 @@ The absence of a constant is a decision here, not an oversight.
   `scrolling`, `frameborder`, the `url`/`color`/`visual` query keys, the accent, the attribution's
   font stack. None of it is a contract with our own code. `SoundCloudOption` is enumerated only
   because the *server* says which options are on.
-- **What means nothing outside the file that owns it** — `CspHost`'s origin pattern, `HiDriveLink`'s
+- **What means nothing outside the file that owns it** — `CspHost`'s origin pattern, `HostedFile`'s
   share-id pattern, `Navigation`'s event name. Moving those to `Site` would only make them
   reachable from everywhere.
 

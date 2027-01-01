@@ -6,7 +6,6 @@
 #define NS_NAME "neuro.SYS"
 #define NS_EMAIL "neuro.sys@neurosys.gg"
 #define NS_DEMO_USER "demo"
-#define NS_FILE_HOST "https://my.hidrive.com"
 #define NS_PLAYER_HOST "https://w.soundcloud.com"
 #define NS_COVER_PLACEHOLDER "/assets/img/cover-placeholder.svg"
 #define NS_STYLESHEET "/assets/css/v-3867a07f/style.css"

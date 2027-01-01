@@ -209,7 +209,6 @@ final class AppTest extends TestCase
 
             self::assertSame(
                 match ($directive) {
-                    CspDirective::ImgSrc   => [Site::FILE_HOST],
                     CspDirective::FrameSrc => [Site::PLAYER_HOST],
                     default                => [],
                 },
@@ -265,7 +264,6 @@ final class AppTest extends TestCase
      */
     public static function originProvider(): iterable
     {
-        yield 'file host'   => [Site::FILE_HOST];
         yield 'player host' => [Site::PLAYER_HOST];
     }
 

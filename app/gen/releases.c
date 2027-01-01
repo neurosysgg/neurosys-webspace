@@ -16,10 +16,10 @@ static const NS_SECTION sections_0[] = {
     {0},
 };
 static const NS_FORMAT formats_0[] = {
-    {"flac", "FLAC", NS_META_LOSSLESS, "https://my.hidrive.com/api/sharelink/download\077id=BXRsy9S7d"},
-    {"wav", "WAV", NS_META_LOSSLESS, "https://my.hidrive.com/api/sharelink/download\077id=RVg8LBS4A"},
-    {"mp3", "MP3", NS_META_MP3, "https://my.hidrive.com/api/sharelink/download\077id=CPJy7AVIu"},
-    {"stems", "Stems", NS_META_STEMS, "https://my.hidrive.com/api/sharelink/download\077id=D2PUDjoII"},
+    {"flac", "FLAC", NS_META_LOSSLESS, "/files/ill/ill..flac"},
+    {"wav", "WAV", NS_META_LOSSLESS, "/files/ill/ill..wav"},
+    {"mp3", "MP3", NS_META_MP3, "/files/ill/ill..mp3"},
+    {"stems", "Stems", NS_META_STEMS, "/files/ill/140%20D%23Min%20ill%20remix%20package.zip"},
     {0},
 };
 static const NS_EMBED embed_0 = {"2394077313", "ill", "s-dIMAqki109G", "visual", "auto_play show_comments show_user show_teaser", "300"};
@@ -36,18 +36,18 @@ static const NS_SECTION sections_1[] = {
     {0},
 };
 static const NS_FORMAT formats_1[] = {
-    {"flac", "FLAC", NS_META_LOSSLESS, "https://my.hidrive.com/api/sharelink/download\077id=ebiFGBt52"},
-    {"wav", "WAV", NS_META_LOSSLESS, "https://my.hidrive.com/api/sharelink/download\077id=QX98AVCDz"},
-    {"mp3", "MP3", NS_META_MP3, "https://my.hidrive.com/api/sharelink/download\077id=GATvNadI8"},
-    {"stems", "Stems", NS_META_STEMS, "https://my.hidrive.com/api/sharelink/download\077id=O6PtraldH"},
+    {"flac", "FLAC", NS_META_LOSSLESS, "/files/hello-world/hello%20world%21.flac"},
+    {"wav", "WAV", NS_META_LOSSLESS, "/files/hello-world/hello%20world%21.wav"},
+    {"mp3", "MP3", NS_META_MP3, "/files/hello-world/hello%20world%21.mp3"},
+    {"stems", "Stems", NS_META_STEMS, "/files/hello-world/140%20F%23Maj%20hello%20world%20remix%20package.zip"},
     {0},
 };
 static const NS_EMBED embed_1 = {"2340758756", "hello-world", "s-D3cfG0dzbeB", "visual", "auto_play show_comments show_user show_teaser", "300"};
 static const CSERVE_TR description_1 = CSERVE_TEXT_IN("debut single", "deb\303\274tsingle");
 
 const NS_RELEASE ns_releases[] = {
-    {"ill", "ill.", 140, &T_KEY_D_SHARP_MINOR, "Dubstep", &description_0, "https://my.hidrive.com/api/sharelink/download\077id=J2FXbB70A", "60h 07m", "Serum 2, Vocodex, Patcher, LuxeVerb, Ozone Imager 2", &embed_0, sections_0, 10, formats_0, 4},
-    {"hello-world", "hello world!", 140, &T_KEY_F_SHARP_MAJOR, "Future Bass", &description_1, "https://my.hidrive.com/api/sharelink/download\077id=PFGaSOmtM", "42h 48m", "Serum 2, Ozone Imager 2, LFOTool, Disperser", &embed_1, sections_1, 7, formats_1, 4},
+    {"ill", "ill.", 140, &T_KEY_D_SHARP_MINOR, "Dubstep", &description_0, "/files/ill/ill.%20cover.png", "60h 07m", "Serum 2, Vocodex, Patcher, LuxeVerb, Ozone Imager 2", &embed_0, sections_0, 10, formats_0, 4},
+    {"hello-world", "hello world!", 140, &T_KEY_F_SHARP_MAJOR, "Future Bass", &description_1, "/files/hello-world/hello%20world%21%20cover.png", "42h 48m", "Serum 2, Ozone Imager 2, LFOTool, Disperser", &embed_1, sections_1, 7, formats_1, 4},
     {0},
 };
 const int ns_nreleases = 2;

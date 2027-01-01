@@ -115,7 +115,7 @@ php_ok "autoload.php resolves a Support class" \
     "class_exists('Phpanta\Support\Collection', true) or exit(1);"
 
 php_ok "autoload.php resolves a nested-namespace class" \
-    "class_exists('NeuroSYS\Model\Link\HiDriveLink', true) or exit(1);"
+    "class_exists('NeuroSYS\Model\Link\HostedFile', true) or exit(1);"
 
 php_ok "autoload.php resolves an enum" \
     "Phpanta\Http\HttpStatusCode::NotFound->value === 404 or exit(1);"

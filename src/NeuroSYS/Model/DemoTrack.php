@@ -19,7 +19,7 @@ use Phpanta\Support\BareString;
  * `data/demos/{slug}/` by {@link \NeuroSYS\Controller\DemoAudioController}, so it is where path
  * traversal stops. Neither is data a request can influence — both are written in `data/demos.json`
  * — which is exactly why they are checked *there*, when the file loads, and not at the point a
- * visitor asks for one. Same arrangement as {@link Link\HiDriveLink}'s share id.
+ * visitor asks for one. Same arrangement as {@link Link\HostedFile}'s path.
  */
 #[BareString(
     '%d:%02d',

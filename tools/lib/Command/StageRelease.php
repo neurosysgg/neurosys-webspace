@@ -26,7 +26,7 @@ use Phpanta\Tool\Cli\Output;
  * link is bound to the bytes it was minted for.
  *
  * **A slug already in the file is refused, not overwritten**: the entry there carries a description
- * and share ids typed in since. `--print` puts the entry on stdout instead and writes nothing.
+ * and paths typed in since. `--print` puts the entry on stdout instead and writes nothing.
  */
 final readonly class StageRelease implements Command
 {

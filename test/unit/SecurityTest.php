@@ -171,10 +171,10 @@ final class SecurityTest extends TestCase
     /**
      * @return void
      */
-    public function testOnlyTheFileHostMayServeImages(): void
+    public function testOnlyThisSiteMayServeImages(): void
     {
         self::assertMatchesRegularExpression(
-            "#img-src 'self' https://my\.hidrive\.com;#",
+            "#img-src 'self';#",
             self::policy(),
         );
     }
@@ -198,7 +198,7 @@ final class SecurityTest extends TestCase
     public function testThePolicyNamesNoUnexpectedHostAndNothingButHosts(): void
     {
         self::assertSame(
-            ['https://my.hidrive.com', 'https://w.soundcloud.com'],
+            ['https://w.soundcloud.com'],
             SecurityHeaders::contentSecurityPolicy()->hosts(),
         );
         self::assertStringNotContainsString("'unsafe-", self::policy());

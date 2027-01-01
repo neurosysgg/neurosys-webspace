@@ -244,7 +244,7 @@ final class PageTest extends TestCase
         )->content()->render(0, Language::English);
 
         self::assertStringStartsWith('<section class="page-section">', $html);
-        self::assertStringContainsString('HiDrive', $html);
+        self::assertStringNotContainsString('HiDrive', $html);
     }
 
     // ───────────────────────── what the pages promise ─────────────────────────

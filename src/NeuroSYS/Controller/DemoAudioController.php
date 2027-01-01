@@ -23,8 +23,8 @@ use Phpanta\Support\Collection;
 /**
  * The DemoAudioController class. Serves one mix of one demo, behind that demo's password.
  *
- * This is where the demo gate stops being about a page. A release's audio is on HiDrive and a
- * download is a 303 to a share URL that anyone can forward and that outlives any password change; a
+ * This is where the demo gate stops being about a page. A release's audio is a
+ * public file under `/files/`, and a download is a 303 to it; a
  * demo's audio is under `data/`, which Apache does not serve, so **this controller is the only path
  * to those bytes and it asks for the password first**. That is the whole difference between the two
  * halves of the catalogue, and it is why {@link FileResponse} exists at all.

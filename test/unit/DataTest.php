@@ -80,8 +80,8 @@ final class DataTest extends TestCase
     {
         $json = <<<'JSON'
             {"x": {"title": "x", "bpm": 128, "key": "F# Major", "genre": "Future Bass",
-              "description": {"en": "only English"}, "cover": "J2FXbB70A",
-              "formats": [{"type": "flac", "link": "BXRsy9S7d"}, {"type": "stems", "link": null}],
+              "description": {"en": "only English"}, "cover": "x/x cover.png",
+              "formats": [{"type": "flac", "link": "x/x.flac"}, {"type": "stems", "link": null}],
               "embed": {"trackId": 7, "permalink": "x", "style": "classic", "options": ["hide_related"]},
               "arrangement": {"ppq": 192, "sections": [{"label": "INTRO", "tick": 0},
                 {"label": "INTRO", "tick": 10, "kind": "drop"}, {"label": "DROP", "tick": 20, "kind": null}]},
@@ -197,7 +197,7 @@ final class DataTest extends TestCase
     }
 
     /**
-     * The file holds HiDrive share ids and SoundCloud tracks; a release made of anything else
+     * The file holds paths under /files/ and SoundCloud tracks; a release made of anything else
      * cannot be written to it, and says so rather than writing something that would not read.
      *
      * @return void
@@ -223,9 +223,9 @@ final class DataTest extends TestCase
                 $link,
                 $base->formats,
             ));
-            self::fail('a link that is not a share id was written');
+            self::fail('a link that is not a hosted file was written');
         } catch (ReleaseVerificationException $e) {
-            self::assertStringContainsString('holds HiDrive share ids', $e->getMessage());
+            self::assertStringContainsString('holds paths under /files/', $e->getMessage());
         }
 
         $embed = new class () implements Embed {
