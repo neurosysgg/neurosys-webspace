@@ -97,6 +97,11 @@ ASan+UBSan and fails on a sanitizer's report.
 build` runs it). The verify script fails it drifting, and `AppDataTest` reads it as the compiler
 will.
 
+`fuzz/site.c` is a libFuzzer target: a request's raw bytes through c-serve's parser to the native app's
+routes, under ASan and UBSan. An answer is never a 500, and nothing sent splits or makes a header line.
+`make FUZZ=1 build/O2-fuzz/bin/fuzz-site` builds it; the `Makefile` at the root is there for that alone,
+and for box's `lab/lab fuzz`. The password's PBKDF2 is stubbed out of it.
+
 `test/cserve/goldens.php` prints what c-serve's toolkit is tested against: Phpanta's own answers
 for escaping, the origin check, Accept-Language, If-None-Match, Range, the query and the `lang`
 cookie, and the bytes a set of trees renders to. Its output is c-serve's `tests/data/goldens.h`

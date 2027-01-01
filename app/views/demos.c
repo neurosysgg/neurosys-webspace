@@ -221,10 +221,13 @@ static int opens(const DEMO *d, const char *pass) {
  * slowed by the host's tarpit (login.h), the slug being the account --
  * PHP has none, so diff.sh diffs the app run with --no-tarpit and checks
  * the tarpit on a host of its own -- and a key
- * still waiting gets a 429 before any PBKDF2 runs. */
+ * still waiting gets a 429 before any PBKDF2 runs. With no demos at all there
+ * is no password to guess and no slug to hide: credentials count for nothing,
+ * or anyone could still have the PBKDF2 run for them. */
 static const DEMO *enter(const CSERVE_HTTPD_REQ *r, CSERVE_ARENA *a,
                          const char *slug, CSERVE_HTTPD_REPLY *rep) {
-  const char *auth = cserve_httpd_header(r, "Authorization");
+  const char *auth =
+      g_ndemos > 0 ? cserve_httpd_header(r, "Authorization") : NULL;
   if (auth && cserve_login_check(r, slug, rep)) {
     return NULL;
   }
@@ -242,10 +245,11 @@ static const DEMO *enter(const CSERVE_HTTPD_REQ *r, CSERVE_ARENA *a,
     cserve_login_pass(r, slug);
     return d;
   }
+  /* a slug too long for a header is no demo's: refused as any other, unnamed */
   char encoded[512];
   const char *realm = cserve_rawurlencode(slug, encoded, sizeof encoded) == 0
                           ? cserve_arena_printf(a, NS_NAME " demo: %s", encoded)
-                          : NULL;
+                          : NS_NAME " demo";
   if (!realm || cserve_basic_challenge(rep, realm) != 0) {
     ns_fail(rep);
   } else {

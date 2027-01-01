@@ -1,0 +1,3 @@
+GET /releases/hello-world/wav HTTP/1.1
+Host: neurosys.gg
+

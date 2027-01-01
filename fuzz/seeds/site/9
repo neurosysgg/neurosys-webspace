@@ -1,0 +1,3 @@
+GET /privacy HTTP/1.1
+Host: neurosys.gg
+

@@ -1,0 +1,4 @@
+HEAD /releases/hello-world/wav HTTP/1.1
+Host: neurosys.gg
+Accept-Language: de-DE,de;q=0.9,en;q=0.5
+

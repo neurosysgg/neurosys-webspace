@@ -35,6 +35,7 @@ BIN="$CSERVE_DIR/build/O2${SAN:+-san}/bin"
 PORT_A=18083
 PORT_B=18084
 PORT_C=18086
+PORT_D=18087
 PASSWORD="open sesame"
 
 for tool in php-cgi curl; do
@@ -327,6 +328,18 @@ sleep 3
 code=$(curl -s -o /dev/null -w '%{http_code}' -u "demo:$PASSWORD" "$url")
 [[ "$code" == 200 ]] && r=ok || r="$code"
 own "the right password, once the wait is over: in" "$r"
+
+# a slug past what a realm holds is refused like any other, not a 500
+code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PORT_C/demos/$(printf 'x%.0s' {1..2000})")
+[[ "$code" == 401 ]] && r=ok || r="$code"
+own "a slug too long for the realm: a 401" "$r"
+# with no demos there is nothing to guess: a password costs no check, and no wait either
+start "$PORT_D" cserve --app "$BIN/apps/neurosys.so"
+t0=$(date +%s%N)
+code=$(curl -s -o /dev/null -w '%{http_code}' -u "demo:wrong" "http://127.0.0.1:$PORT_D/demos/fixture")
+ms=$(( ($(date +%s%N) - t0) / 1000000 ))
+[[ "$code" == 401 && "$ms" -lt 200 ]] && r=ok || r="$code after $ms ms"
+own "no demos at all: a password is refused without a check" "$r"
 
 # a sanitizer that spoke without stopping its host (UBSan, by default) spoke into its log
 if grep -l "runtime error\|Sanitizer" "$STAGE"/host-*.log >/dev/null 2>&1; then
