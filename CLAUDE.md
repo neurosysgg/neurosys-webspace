@@ -425,7 +425,7 @@ file in place, and `--print` prints instead. See [docs/releases.md](docs/release
     "key": "F# Major",
     "genre": "Dubstep",
     "description": {"en": "both languages", "de": "beide Sprachen"},
-    "cover": "ill/ill. cover.png",
+    "cover": "ill/ill. cover.webp",
     "formats": [{"type": "flac", "link": "ill/ill..flac"}, {"type": "stems", "link": null}],
     "embed": {"trackId": 2394077313, "permalink": "ill", "secretToken": "s-dIMAqki109G"},
     "arrangement": {"ppq": 96, "sections": [{"label": "DROP", "tick": 12288}]},

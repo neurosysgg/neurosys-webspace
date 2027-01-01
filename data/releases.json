@@ -8,7 +8,7 @@
             "en": "wub wub",
             "de": "wub wub"
         },
-        "cover": "ill/ill. cover.png",
+        "cover": "ill/ill. cover.webp",
         "formats": [
             {
                 "type": "flac",
@@ -95,7 +95,7 @@
             "en": "debut single",
             "de": "debütsingle"
         },
-        "cover": "hello-world/hello world! cover.png",
+        "cover": "hello-world/hello world! cover.webp",
         "formats": [
             {
                 "type": "flac",

@@ -107,7 +107,14 @@ Name the uploaded files the way the release is titled — `ill..flac`, `ill. cov
 
 Put the cover beside the release's other files and write its path as `cover`. Leave `cover` out entirely and the view renders the placeholder SVG; it also falls back to the placeholder if a configured image fails to load.
 
-Recommended: 1400×1400 px minimum, square, JPEG.
+A WebP of 1400×1400 px, square, a few hundred kB. The page loads it for everyone who opens the release,
+and the 2048² PNG it was made from is 5 to 7 MB:
+
+```bash
+magick "web/ill. cover.png" -strip -resize 1400x1400 -quality 90 -define webp:method=6 "ill. cover.webp"
+```
+
+The PNG can stay beside it on the server; nothing on the site links to it.
 
 ## SoundCloud embed
 
@@ -235,6 +242,7 @@ Built from the ones `ill.` and `hello world!` shipped with — both are kept in
 - [ ] `php tools/stage-release.php <folder> --check` — clean before anything is uploaded
 - [ ] Upload the folder to HiDrive over SFTP (see [The backup on HiDrive](#the-backup-on-hidrive)), verified
       byte-for-byte
+- [ ] Make the page's cover from the PNG → `<title> cover.webp` ([Cover art](#cover-art))
 - [ ] **Put the cover and every format on the server**, and their paths into `cover` and `formats`
 - [ ] SoundCloud: upload private (`release-track --upload`, or by hand) and take the three ids → `embed`
 - [ ] `php tools/stage-release.php <folder>` writes the entry; fill in what it lists on stderr — share ids,

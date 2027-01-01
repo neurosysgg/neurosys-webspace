@@ -46,8 +46,8 @@ static const NS_EMBED embed_1 = {"2340758756", "hello-world", "s-D3cfG0dzbeB", "
 static const CSERVE_TR description_1 = CSERVE_TEXT_IN("debut single", "deb\303\274tsingle");
 
 const NS_RELEASE ns_releases[] = {
-    {"ill", "ill.", 140, &T_KEY_D_SHARP_MINOR, "Dubstep", &description_0, "/files/ill/ill.%20cover.png", "60h 07m", "Serum 2, Vocodex, Patcher, LuxeVerb, Ozone Imager 2", &embed_0, sections_0, 10, formats_0, 4},
-    {"hello-world", "hello world!", 140, &T_KEY_F_SHARP_MAJOR, "Future Bass", &description_1, "/files/hello-world/hello%20world%21%20cover.png", "42h 48m", "Serum 2, Ozone Imager 2, LFOTool, Disperser", &embed_1, sections_1, 7, formats_1, 4},
+    {"ill", "ill.", 140, &T_KEY_D_SHARP_MINOR, "Dubstep", &description_0, "/files/ill/ill.%20cover.webp", "60h 07m", "Serum 2, Vocodex, Patcher, LuxeVerb, Ozone Imager 2", &embed_0, sections_0, 10, formats_0, 4},
+    {"hello-world", "hello world!", 140, &T_KEY_F_SHARP_MAJOR, "Future Bass", &description_1, "/files/hello-world/hello%20world%21%20cover.webp", "42h 48m", "Serum 2, Ozone Imager 2, LFOTool, Disperser", &embed_1, sections_1, 7, formats_1, 4},
     {0},
 };
 const int ns_nreleases = 2;
