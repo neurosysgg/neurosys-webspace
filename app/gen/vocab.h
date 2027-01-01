@@ -56,7 +56,6 @@ extern const CSERVE_ATTR ns_attr_player_track_title;
 #define NS_CLASS_LOGO_DOT "logo-dot"
 #define NS_CLASS_PROFILE_LINKS "profile-links"
 #define NS_CLASS_PROFILE_LINK "profile-link"
-#define NS_CLASS_ADMIN_LINK "admin-link"
 #define NS_CLASS_PAGE_SECTION "page-section"
 #define NS_CLASS_PAGE_HEADING "page-heading"
 #define NS_CLASS_BTN_PRIMARY "btn-primary"

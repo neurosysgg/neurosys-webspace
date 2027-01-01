@@ -36,7 +36,6 @@ use NeuroSYS\View\Html\Tag;
 use NeuroSYS\View\Html\WaveformAttribute;
 use NeuroSYS\View\Terminal\TerminalAttribute;
 use Phpanta\Exception\TranslationException;
-use Phpanta\Support\AdminPath;
 use Phpanta\Support\Charset;
 use Phpanta\Text\FrameworkText;
 use Phpanta\Text\Language;
@@ -396,7 +395,6 @@ final readonly class AppData implements Command
             '#define NS_CHARSET ' . self::c(Charset::Utf8->canonical()),
             '#define NS_VIEWPORT '
                 . self::c(new ViewportContent(width: ViewportWidth::Device, initialScale: 1.0)->render()),
-            '#define NS_ADMIN_PATH ' . self::c(AdminPath::Index->to()),
             '#define NS_ENDONYM_EN ' . self::c(Language::English->endonym()),
             '#define NS_ENDONYM_DE ' . self::c(Language::German->endonym()),
             '#define NS_SCRIPT ' . self::c(AssetManifest::SCRIPT),

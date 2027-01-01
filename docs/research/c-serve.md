@@ -232,7 +232,7 @@ Each phase stands alone, and the site keeps serving from PHP until the last one.
     The host runs it with no `--cgi`; `cgi.c` stays in c-serve, where ctui-remote uses it.
   - **The admin, `/drop` and `/api` are natively absent**: each answers as `/nope` does, which
     `diff.sh` asserts of the app alone. PHP keeps them, since Strato keeps running PHP until the box
-    exists; the footer's admin link is PHP's and the app's alike, byte for byte.
+    exists. The footer no longer links to the admin, in either.
   - **Strato stays PHP** (the user's call, 2026-11-07), so `phpanta/` keeps being deployed there
     until the move to the box, and `diff.sh`'s PHP side is the reference for both.
   - `test/cserve.sh` runs the conformance suite against the app alone; its PHP-only runs went with

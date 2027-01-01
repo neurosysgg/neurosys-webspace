@@ -22,17 +22,12 @@ verify script checks, so an example borrowed from this site fails rather than da
 facts reach the framework through `Site`, the app.
 The rules and traps below hold for both trees; the framework's own file states them without the site.
 
-**It is a git submodule**, at the relative URL `../phpanta.git`, so GitHub and HiDrive each resolve
-their own copy (`neurosysgg/phpanta`, `users/ecki590/phpanta.git`); clone with
+**It is a git submodule**, at the relative URL `../phpanta.git`, which GitHub resolves
+to `neurosysgg/phpanta`; clone with
 `--recurse-submodules`. A change to the framework is a commit in `phpanta/`, then `git add phpanta`
 and a commit in the site — `push-update` refuses anything else. This clone sets `submodule.recurse`,
 `push.recurseSubmodules=on-demand` and `status.submoduleSummary`, so a checkout moves the framework
-with the site and a push sends the framework commit the site records first. **On-demand skips a
-framework commit any of the submodule's remotes already has**, so `git push hidrive` after `git push
-origin` would leave HiDrive's framework behind and a clone from there unable to check out; the
-submodule's `origin` therefore has two push URLs, GitHub and HiDrive, and one push reaches both. That
-is local config (`.git/modules/phpanta/config`) — a fresh clone sets it again with
-`git -C phpanta remote set-url --add --push origin <url>`, once per remote. **Checking out or bisecting across the commit that made `phpanta/` a
+with the site and a push sends the framework commit the site records first. **Checking out or bisecting across the commit that made `phpanta/` a
 submodule needs `--no-recurse-submodules`** (`git log -1 -- .gitmodules` names it), and after a
 remote's URL changes, `git submodule sync`.
 
@@ -45,8 +40,8 @@ natively addresses that do not exist. It builds against c-serve from outside its
 `make -C c-serve EXTERNAL_APPS=neurosys=$PWD/app`. Lint that with `lint`, and format
 it with `format`, through `app/.clang-format`.
 
-**`c-serve/` is a submodule too**, at `../c-serve.git`, set up as `phpanta/` is: its `origin`
-pushes to GitHub and HiDrive at once, and a site commit records the c-serve commit it builds
+**`c-serve/` is a submodule too**, at `../c-serve.git`, set up as `phpanta/` is, and
+a site commit records the c-serve commit it builds
 against. Nothing deploys it — `deploy.sh` and `push-update` name what they ship. `test/cserve.sh`
 and `test/cserve/diff.sh` build it from here, else from `~/Projects/c-serve`, or `CSERVE_DIR`.
 

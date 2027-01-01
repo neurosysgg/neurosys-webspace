@@ -88,18 +88,13 @@ static CSERVE_NODE *footer(CSERVE_ARENA *a, int lang) {
                            &T_LAYOUT_PROFILES),
                    cserve_list_node(links)));
   }
-  CSERVE_NODE *admin =
-      ATTR_TR(ATTR(ATTR(CLASS(EL(a), ADMIN_LINK), href, NS_ADMIN_PATH), rel,
-                   "nofollow"),
-              aria_label, &T_LAYOUT_ADMIN);
   return HAS(f,
              HAS(EL(p), TEXT(NS_NAME " \xC2\xB7 "),
                  HAS(ATTR(EL(a), href, "mailto:" NS_EMAIL), TEXT(NS_EMAIL)),
                  TEXT(" \xC2\xB7 "),
                  HAS(ATTR(EL(a), href, "/imprint"), TR(&T_LAYOUT_IMPRINT)),
                  TEXT(" \xC2\xB7 "),
-                 HAS(ATTR(EL(a), href, "/privacy"), TR(&T_LAYOUT_PRIVACY)),
-                 TEXT(" \xC2\xB7 "), HAS(admin, TEXT("#"))),
+                 HAS(ATTR(EL(a), href, "/privacy"), TR(&T_LAYOUT_PRIVACY))),
              languages(a, lang));
 }
 

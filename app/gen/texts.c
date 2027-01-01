@@ -7,7 +7,6 @@ T(T_LAYOUT_RELEASES, "releases", "releases");
 T(T_LAYOUT_PROFILES, "Profiles", "Profile");
 T(T_LAYOUT_IMPRINT, "imprint", "impressum");
 T(T_LAYOUT_PRIVACY, "privacy policy", "datenschutz");
-T(T_LAYOUT_ADMIN, "admin", "admin");
 T(T_LAYOUT_TAGLINE, "electronic music", "elektronische musik");
 T(T_HOME_LATEST_TRACKS, "latest tracks", "neueste tracks");
 T(T_RELEASE_BEATS, "{bpm} bpm", "{bpm} bpm");
@@ -74,7 +73,6 @@ const CSERVE_TEXT *const ns_texts[] = {
     &T_LAYOUT_PROFILES,
     &T_LAYOUT_IMPRINT,
     &T_LAYOUT_PRIVACY,
-    &T_LAYOUT_ADMIN,
     &T_LAYOUT_TAGLINE,
     &T_HOME_LATEST_TRACKS,
     &T_RELEASE_BEATS,

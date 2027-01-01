@@ -8,13 +8,12 @@
 #define NS_DEMO_USER "demo"
 #define NS_PLAYER_HOST "https://w.soundcloud.com"
 #define NS_COVER_PLACEHOLDER "/assets/img/cover-placeholder.svg"
-#define NS_STYLESHEET "/assets/css/v-3867a07f/style.css"
+#define NS_STYLESHEET "/assets/css/v-c039327a/style.css"
 #define NS_CHARSET "UTF-8"
 #define NS_VIEWPORT "width=device-width, initial-scale=1.0"
-#define NS_ADMIN_PATH "/admin"
 #define NS_ENDONYM_EN "english"
 #define NS_ENDONYM_DE "deutsch"
-#define NS_SCRIPT "/assets/js/v-3867a07f/main.js"
+#define NS_SCRIPT "/assets/js/v-c039327a/main.js"
 
 /* the profile embed on the home page (SoundCloudProfileEmbed's defaults) */
 #define NS_PROFILE_STYLE "classic"
